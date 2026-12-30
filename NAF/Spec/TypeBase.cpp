@@ -372,7 +372,7 @@ void TypeBase::setGenSys(SystemType* st,ResidueType * r)
 	assert( st );
 	if( r && st->d_gensys == r->getId() )
 		return;
-	st->d_gensys = (r)?r->getId():"";
+	st->d_gensys = (r)?r->getId():Root::SymbolString();
 	st->d_genSysPtr = r;
 	clearModels();
 	SystemType::Changed m( st, SystemType::GenSys );
