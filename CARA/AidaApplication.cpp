@@ -272,7 +272,7 @@ AidaApplication::AidaApplication():
 #ifdef _WIN32_old
 	{
 		QString str;
-		str.sprintf( "%s Console %s", s_appName, s_release );
+		str = QString::asprintf( "%s Console %s", s_appName, s_release );
 		if( hasGui() && !d_silent )
 		{
 			SetConsoleCtrlHandler( MyConsoleHandler, true );
@@ -652,7 +652,7 @@ int AidaApplication::runTerminal()
 #ifndef _WIN32
 		manual_input();
 #else
-		str.sprintf( "%s Console %s", s_appName, s_release );
+		str = QString::asprintf( "%s Console %s", s_appName, s_release );
 		QMessageBox::information( 0, str, 
 			tr("POCA doesn't support console mode on Windows anymore; use silent or batch mode instead.") );
 #endif
