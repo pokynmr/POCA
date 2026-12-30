@@ -1,0 +1,157 @@
+POCA - origins of the imported files
+====================================
+
+POCA modifications Copyright (c) 2026, The Regents of The University of Colorado
+CARA Copyright (c) 2000-2020 Rochus Keller and others
+
+The POKY team modified CARA and NAF for POCA from 2026-12-25 through
+2026-12-30, including UTF-8 conversion, the Qt 6 port, POKY project
+support and new artwork. This includes tests/encoding/accented.cara
+(2026-12-25) and the icons CARA/Cara2.ico and CARA/icon.icns (2026-12-30).
+
+The CARA years above are from the original About dialog. Individual source
+files retain their own copyright years and licence terms.
+
+The files in CARA/ and NAF/ (including Lua and Newmat, now under NAF/) were
+imported and later modified by the POKY team.
+
+POCA is not affiliated with or endorsed by the original authors.
+
+
+CARA/  - Computer Aided Resonance Assignment
+  Copyright 2000-2015 Rochus Keller
+  https://github.com/rochus-keller/CARA  (branch master)
+  commit aa05cb2f7a7f932fc531b2789ce50eccad7b7e69
+  License: GNU GPL version 2 or (at your option) any later version
+
+NAF/   - NMR Application Framework
+  Copyright 2000-2015 Rochus Keller
+  https://github.com/rochus-keller/NAF  (branch master)
+  commit 290aae77d30d5cbc9417911967b2cf3fe7e54c71
+  License: GNU GPL version 2.0 or 3.0, except as listed below
+
+  Other notices inside NAF/:
+  - Gui2/BottomStretcher.*, Gui2/Controller.*, Script/LuaAddOn.c:
+    GNU LGPL version 2.1 or later (text in LICENSE.LGPL-2.1)
+  - Gui/HtmlParser.*: also Copyright (C) 1992-2006 Trolltech ASA, GPL 2.0 or 3.0
+  - Qt/qttableview.*: Copyright (C) 1992-2005 Trolltech AS; "may be used,
+    distributed and modified without limitation"
+  - SpecView/ContourView.cpp, SpecView2/SvContourView.cpp,
+    SpecView3/ContourView3.cpp: code adapted from VTK vtkMarchingSquares.cxx,
+    Copyright (c) 1993-2002 Ken Martin, Will Schroeder, Bill Lorensen,
+    BSD-style license (text in those files)
+
+NAF/Lua/ - Lua 5.1.5, modified for CARA
+  Copyright (C) 1994-2012 Lua.org, PUC-Rio
+  http://cara.nmr-software.org.rochus.kasserver.com/download/Lua_5.1.5_CARA_modified.tar.gz
+  sha256 0b6806bf96c60f868ab88eb90fdfb68a5c170bf309a20ff98a739aee72d6c60b
+  License: MIT (NAF/Lua/COPYRIGHT)
+
+NAF/Newmat/ - Newmat 10, modified for CARA
+  Copyright (C) R B Davies
+  http://cara.nmr-software.org.rochus.kasserver.com/download/Newmat_10_CARA_modified.tar.gz
+  sha256 33cfff4df8da164dd24e10bbf9d3cd056fbb7d0ef5f5e7557eb36284ed868ab2
+  License: the author's permissive terms (NAF/Newmat/COPYING), which ask that
+  modified parts be identified as such. Every file that differs from the
+  author's newmat10 distribution says so in its first line, and
+  NAF/Newmat/MODIFICATIONS.diff shows the changed parts (whitespace ignored).
+  Compared with http://www.robertnz.net/ftp/newmat10.tar.gz
+  sha256 637d18c0363b8bb99c48eb04cce8c182ccbff771df0bf1e2d541e95f6eb34e7b
+
+Upstream qt5 branches
+---------------------
+
+On 2026-12-25 the team applied the upstream qt5 changes to the import:
+CARA 372f6be09964c7a0aea19466a89a12fc5de09e1c and NAF
+4fd5303c10b1d4b50fb898fda8df02b36ac0089d. NAF/Qt3Compat there is Copyright 2026
+Rochus Keller, GNU GPL version 2.0 or 3.0. The files under NAF/Lua and
+NAF/Newmat are the copies from those branches.
+
+Code from Sparky
+----------------
+
+NAF/Spec/FelixSpectrum.cpp, NAF/Spec/PipeSpectrum.cpp,
+NAF/Spec/UcsfSpectrum.cpp and NAF/Spec/VarianSpectrum.cpp, from the NAF commit
+above, contain code adopted from Sparky. On 2026-12-25 the POKY team owner
+decided to include them as open-source Sparky code. Their original licence
+headers are intact.
+
+POCA changed PipeSpectrum.cpp to read 1D files, preserve the sign of 2D
+data and position points as NMRPipe does. UcsfSpectrum.cpp now positions
+points as Sparky does. Comments in both files and FelixSpectrum.cpp were
+converted to UTF-8.
+
+Exception to the licence of this project: POCA is distributed under the GNU
+GPL version 3, but for the parts of these four files that are adopted from
+Sparky the terms of Sparky apply, as quoted below. The POKY team does not
+claim to license that Sparky code under the GPL.
+
+Each header quotes, under "Adopting code from Sparky under the following
+licence", a notice "Copyright (c) 1989-2002, Regents of the University of
+California. All rights reserved." with this grant:
+
+  "Permission is hereby granted, free of charge, to use and copy
+  the Sparky code, documentation and binaries.  All copies must
+  include this copyright, license and disclaimer."
+
+That wording does not mention modification or distribution of modified
+versions.
+
+UCSF later published the following on its Sparky license page,
+https://www.cgl.ucsf.edu/home/sparky/sparky-license.html
+(retrieved 2026-12-25, HTML sha256
+52dca47f6946cdcd2b9246cedac53e3955bbf42aec47175bbada5a99de163e6d):
+
+  The following copyright, license and disclaimer applies to the
+  distributed Sparky source code, documentation and binaries.
+
+
+  Copyright (c) 2009, The Regents of the University of California.
+  All rights reserved.
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions
+  are met:
+    1. Redistributions of source code must retain the above copyright
+       notice, this list of conditions, and the following disclaimer.
+    2. Redistributions in binary form must reproduce the above
+       copyright notice, this list of conditions, and the following
+       disclaimer in the documentation and/or other materials provided
+       with the distribution.
+    3. Redistributions must acknowledge that this software was
+       originally developed by the UCSF Resource for Biocomputing,
+       Visualization, and Informatics under support by the NIH
+       National Center for Research Resources, grant P41-RR01081.
+
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDER "AS IS" AND ANY
+  EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+  IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE REGENTS BE LIABLE
+  FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+  CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT
+  OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR
+  BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+  WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
+  EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+As condition 3 requires: Sparky was originally developed by the UCSF Resource
+for Biocomputing, Visualization, and Informatics under support by the NIH
+National Center for Research Resources, grant P41-RR01081.
+
+The official source release linked from https://www.cgl.ucsf.edu/home/sparky/,
+https://www.cgl.ucsf.edu/home/sparky/distrib-3.115/sparky-source-3.115.tar.gz
+(sha256 c187546aaec3d6489c533c3a778e1fe6fa634a931dcaf245c1e13f5720a002b6),
+is dated 2008, and its sparky/LICENSE file still carries the 1989-2002 wording
+quoted in the headers, not the 2009 text above.
+
+
+Upstream files NOT included
+---------------------------
+
+No license compatible with GPL-3.0 was found for these:
+
+  NAF/Lexi2/Back/Font.cpp, NAF/Lexi2/Back/Font.h
+    Copyright DATONAL AG (and Stanford University, Silicon Graphics),
+    "all rights reserved", marked as a trade secret, no license grant.
+    Not used by CARA's build.

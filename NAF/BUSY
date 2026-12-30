@@ -1,0 +1,161 @@
+# NAF source set used by CARA
+
+let naf_config : Config {
+    .include_dirs += [ ./Qt3Compat ../naf ]
+}
+
+let run_moc * : Moc {
+    .defines += "NAF_NO_PRINTSUPPORT"
+    .sources = [
+        ./Qt3Compat/Qt3Compat.h ./Gui/ListView.h ./Lexi/GlyphWidget.h
+        ./Lexi/LexiListView.h ./Qt/qttableview.h ./LuaQt3/LuaBox2.h
+        ./LuaQt3/LuaButton2.h ./LuaQt3/LuaCanvas2.h ./LuaQt3/LuaFrame2.h
+        ./LuaQt3/LuaListView2.h ./LuaQt3/LuaMainWindow2.h ./LuaQt3/LuaMyWidget2.h
+        ./LuaQt3/LuaWidget2.h ./SpecView/ObjectListView.h ./SpecView/PeakModelTuner.h
+        ./SpecView/MoleculeViewer.h ./SpecView/CandidateDlg.h ./SpecView/RotateDlg.h
+        ./SpecView/SpecBatchList.h ./SpecView/PathSimDlg.h ./Gui/Menu.h
+        ./Gui2/UiFunction.h ./Gui2/AutoMenu.h ./SpecView3/SpecViewer3.h
+        ./SpecView3/GenericScope.h ./Gui2/SplitGrid2.h ./SpecView3/CommandLine2.h
+        ./Script/SyntaxHighlighter.h ./Script/CodeEditor.h ./SpecView3/PlaneGrid.h
+        ./SpecView3/ContourParamDlg.h ./SpecView3/SpinPointList.h ./SpecView3/OverlayManager.h
+        ./SpecView3/SpecSelectDlg.h ./SpecView3/IntensityParamDlg.h ./SpecView/PeakColorDlg.h
+        ./Script2/QtObject.h ./Script/StackView.h ./Script/LocalsView.h
+        ./Script/Terminal2.h ./Script/Engine2.h
+    ]
+}
+
+let sources * : SourceSet {
+    .deps = [ run_moc ]
+    .configs = [ naf_config ^qt.qt_client_config ]
+    .defines += "NAF_NO_PRINTSUPPORT"
+    .sources = [
+        ./Qt3Compat/Qt3Compat.cpp ./Root/Action.cpp ./Root/ActionCommand.cpp
+        ./Root/ActionHandler.cpp ./Root/Agent.cpp ./Root/Any.cpp
+        ./Root/Application.cpp ./Root/Command.cpp ./Root/DateTime.cpp
+        ./Root/Exception.cpp ./Root/Host.cpp ./Root/MakroCommand.cpp
+        ./Root/Matrix.cpp ./Root/Mem.cpp ./Root/MenuAction.cpp
+        ./Root/Message.cpp ./Root/MessageLog.cpp ./Root/Messenger.cpp
+        ./Root/Object.cpp ./Root/Resource.cpp ./Root/Subject.cpp
+        ./Root/SymbolString.cpp ./Root/Tag.cpp ./Root/Transaction.cpp
+        ./Root/UndoManager.cpp ./Root/Units.cpp ./Root/UpstreamFilter.cpp
+        ./Gui/InputDlg.cpp ./Gui/ListView.cpp ./Lexi/Align.cpp
+        ./Lexi/Allocation.cpp ./Lexi/AllocationTable.cpp ./Lexi/Background.cpp
+        ./Lexi/Bevel.cpp ./Lexi/Border.cpp ./Lexi/Box.cpp
+        ./Lexi/Canvas.cpp ./Lexi/CommandLine.cpp ./Lexi/CompositeHandler.cpp
+        ./Lexi/ContextMenu.cpp ./Lexi/Event.cpp ./Lexi/Extension.cpp
+        ./Lexi/FocusManager.cpp ./Lexi/Font.cpp ./Lexi/Glyph.cpp
+        ./Lexi/GlyphCommand.cpp ./Lexi/GlyphCommander.cpp ./Lexi/GlyphTraversal.cpp
+        ./Lexi/GlyphWidget.cpp ./Lexi/Handler.cpp ./Lexi/Icon.cpp
+        ./Lexi/Image.cpp ./Lexi/Interactor.cpp ./Lexi/Label.cpp
+        ./Lexi/Layer.cpp ./Lexi/Layout.cpp ./Lexi/LayoutKit.cpp
+        ./Lexi/LexiListView.cpp ./Lexi/MainWindow.cpp ./Lexi/MonoGlyph.cpp
+        ./Lexi/PolyGlyph.cpp ./Lexi/Printer.cpp ./Lexi/Redirector.cpp
+        ./Lexi/Requisition.cpp ./Lexi/SelectorCmd.cpp ./Lexi/Shapes.cpp
+        ./Lexi/Splitter.cpp ./Lexi/Superpose.cpp ./Lexi/Tile.cpp
+        ./Lexi/Viewport.cpp ./Qt/qttableview.cpp ./Xml/DomDocument.cpp
+        ./Xml/XmlHandler.cpp ./Script/Engine.cpp ./Script/Util.cpp
+        ./Spec/AtomType.cpp ./Spec/BackCalculation.cpp ./Spec/BioSample.cpp
+        ./Spec/BrukerSpectrum.cpp ./Spec/Buffer.cpp ./Spec/CaraSpectrum.cpp
+        ./Spec/Conformer.cpp ./Spec/CubeMdl.cpp ./Spec/CursorSet.cpp
+        ./Spec/EasyNumber.cpp ./Spec/EasyPeakList.cpp ./Spec/EasyProtonList.cpp
+        ./Spec/EasySpectrum.cpp ./Spec/Factory.cpp ./Spec/FelixSpectrum.cpp
+        ./Spec/FileSpectrum.cpp ./Spec/FragmentAssignment.cpp ./Spec/Fragmenter.cpp
+        ./Spec/MappedFile.cpp ./Spec/MemSpectrum.cpp ./Spec/NmrExperiment.cpp
+        ./Spec/ObjectBase.cpp ./Spec/ObjectDef.cpp ./Spec/PeakList.cpp
+        ./Spec/PeakListPeer.cpp ./Spec/PeakModel.cpp ./Spec/PeakProjector.cpp
+        ./Spec/PeakSpace.cpp ./Spec/PhasedSpec.cpp ./Spec/PipeSpectrum.cpp
+        ./Spec/PointMdl.cpp ./Spec/PointSet.cpp ./Spec/Project.cpp
+        ./Spec/Repository.cpp ./Spec/Residue.cpp ./Spec/ResidueBase.cpp
+        ./Spec/ResidueType.cpp ./Spec/Scale.cpp ./Spec/SequenceFile.cpp
+        ./Spec/Serializer.cpp ./Spec/SitarSpectrum.cpp ./Spec/SpecGlobal.cpp
+        ./Spec/SpecProjector.cpp ./Spec/SpecRotator.cpp ./Spec/Spectrum.cpp
+        ./Spec/SpectrumPeer.cpp ./Spec/SpectrumType.cpp ./Spec/SpinLabel.cpp
+        ./Spec/SpinMatcher.cpp ./Spec/SpinSpace.cpp ./Spec/SpinSystem.cpp
+        ./Spec/StarFile.cpp ./Spec/Stream.cpp ./Spec/Stripper.cpp
+        ./Spec/StripQuery2.cpp ./Spec/Structure.cpp ./Spec/TransposedTileSpec.cpp
+        ./Spec/TypeBase.cpp ./Spec/UcsfSpectrum.cpp ./Spec/VarianSpectrum.cpp
+        ./SpecView/CenterLine.cpp ./SpecView/ContourView.cpp ./SpecView/CursorCtrl.cpp
+        ./SpecView/CursorMdl.cpp ./SpecView/CursorView.cpp ./SpecView/DynValueEditor.cpp
+        ./SpecView/FocusCtrl.cpp ./SpecView/FoldingView.cpp ./SpecView/IntensityView.cpp
+        ./SpecView/ObjectListView.cpp ./SpecView/OverviewCtrl.cpp ./SpecView/PeakModelView.cpp
+        ./SpecView/PeakPlaneView.cpp ./SpecView/PeakSelectCtrl.cpp ./SpecView/PointSelectCtrl.cpp
+        ./SpecView/ResidueParamView.cpp ./SpecView/ScrollCtrl.cpp ./SpecView/SelectRulerCtr.cpp
+        ./SpecView/SelectZoomCtrl.cpp ./SpecView/SliceView.cpp ./SpecView/SpecBufferMdl.cpp
+        ./SpecView/SpecRuler2D.cpp ./SpecView/SpecView.cpp ./SpecView/SpecViewer.cpp
+        ./SpecView/SpinLineView.cpp ./SpecView/SpinLinkView.cpp ./SpecView/SpinPointView.cpp
+        ./SpecView/ViewAreaMdl.cpp ./SpecView/ZoomCtrl.cpp ./Lexi/FixedFrame.cpp
+        ./SpecView/PeakBatchCurve.cpp ./SpecView/PeakModelTuner.cpp ./SpecView/MoleculeViewer.cpp
+        ./SpecView/CandidateDlg.cpp ./SpecView/GotoDlg.cpp ./SpecView/RotateDlg.cpp
+        ./SpecView/SpecBatchList.cpp ./Lua/lapi.c ./Lua/lauxlib.c
+        ./Lua/lbaselib.c ./Lua/lcode.c ./Lua/ldblib.c
+        ./Lua/ldebug.c ./Lua/ldo.c ./Lua/ldump.c
+        ./Lua/lfunc.c ./Lua/lgc.c ./Lua/linit.c
+        ./Lua/liolib.c ./Lua/llex.c ./Lua/lmathlib.c
+        ./Lua/lmem.c ./Lua/loadlib.c ./Lua/lobject.c
+        ./Lua/lopcodes.c ./Lua/loslib.c ./Lua/lparser.c
+        ./Lua/lstate.c ./Lua/lstring.c ./Lua/lstrlib.c
+        ./Lua/ltable.c ./Lua/ltablib.c ./Lua/ltm.c
+        ./Lua/lundump.c ./Lua/lvm.c ./Lua/lzio.c
+        ./Newmat/bandmat.cpp ./Newmat/cholesky.cpp ./Newmat/evalue.cpp
+        ./Newmat/fft.cpp ./Newmat/hholder.cpp ./Newmat/jacobi.cpp
+        ./Newmat/myexcept.cpp ./Newmat/newfft.cpp ./Newmat/newmat1.cpp
+        ./Newmat/newmat2.cpp ./Newmat/newmat3.cpp ./Newmat/newmat4.cpp
+        ./Newmat/newmat5.cpp ./Newmat/newmat6.cpp ./Newmat/newmat7.cpp
+        ./Newmat/newmat8.cpp ./Newmat/newmat9.cpp ./Newmat/newmatex.cpp
+        ./Newmat/newmatnl.cpp ./Newmat/newmatrm.cpp ./Newmat/solution.cpp
+        ./Newmat/sort.cpp ./Newmat/submat.cpp ./Newmat/svd.cpp
+        ./LuaSpec2/LuaBuffer.cpp ./LuaSpec2/LuaExperiment.cpp ./LuaSpec2/LuaObject.cpp
+        ./LuaSpec2/LuaPeakList.cpp ./LuaSpec2/LuaProject.cpp ./LuaSpec2/LuaProtonList.cpp
+        ./LuaSpec2/LuaRecord.cpp ./LuaSpec2/LuaResidue.cpp
+        ./LuaSpec2/LuaSpec2.cpp ./LuaSpec2/LuaSpectrum.cpp ./LuaSpec2/LuaSpinSystem.cpp
+        ./SpecView/PathSimDlg.cpp ./Gui/Menu.cpp ./Gui2/UiFunction.cpp
+        ./Gui2/NamedFunction.cpp ./Gui2/AutoMenu.cpp ./SpecView3/SpecViewer3.cpp
+        ./SpecView3/SpecView3.cpp ./SpecView3/ViewAreaMdl3.cpp ./SpecView3/SpecBufferMdl3.cpp
+        ./SpecView3/ContourView3.cpp ./SpecView3/CursorView3.cpp ./SpecView3/CursorCtrl3.cpp
+        ./SpecView3/SelectorCtrl.cpp ./SpecView3/SelectZoomCtrl3.cpp ./SpecView3/ZoomCtrl3.cpp
+        ./SpecView3/ScrollCtrl3.cpp ./SpecView3/IntensityView3.cpp ./SpecView3/SpinPointView3.cpp
+        ./SpecView3/PointSelectCtrl3.cpp ./SpecView3/FoldingView3.cpp ./Spec/GlobalCursor.cpp
+        ./SpecView3/CenterLine3.cpp ./SpecView3/OverviewCtrl3.cpp ./SpecView3/PeakPlaneView3.cpp
+        ./SpecView3/PeakSelectCtrl3.cpp ./SpecView3/SelectRulerCtrl3.cpp ./SpecView3/SliceView3.cpp
+        ./SpecView3/GenericScope.cpp ./Gui2/SplitGrid2.cpp ./SpecView3/ViewStack.cpp
+        ./SpecView3/LabelView.cpp ./SpecView3/CommandLine2.cpp ./SpecView3/SpinPoint1DView3.cpp
+        ./Script/SyntaxHighlighter.cpp ./Script/CodeEditor.cpp ./Script/Script.cpp
+        ./SpecView3/PlaneGrid.cpp ./Spec/AnchorSpace.cpp ./Spec/SpinPointSpace.cpp
+        ./Spec/RangeFilterSpace.cpp ./SpecView3/ContourParamDlg.cpp ./SpecView3/SpinPointList.cpp
+        ./SpecView3/OverlayManager.cpp ./SpecView3/SpecSelectDlg.cpp ./SpecView3/IntensityParamDlg.cpp
+        ./SpecView/PeakColorDlg.cpp ./Script/LuaAddOn.c ./Script2/ValueBinding.cpp
+        ./Script2/QtObject.cpp ./Qtl2/QtlMatrix.cpp ./Qtl2/QtlFontMetrics.cpp
+        ./Qtl2/QtlRect.cpp ./Qtl2/QtlBitArray.cpp ./Qtl2/QtlBitmap.cpp
+        ./Qtl2/QltIcon.cpp ./Qtl2/QtlBrush.cpp ./Qtl2/QtlPen.cpp
+        ./Qtl2/QtlPolygon.cpp ./Qtl2/QtlSizePolicy.cpp
+        ./Qtl2/QtlPainter.cpp ./Qtl2/QtlImage.cpp ./Qtl2/QtlPixmap.cpp
+        ./Qtl2/QtlToolButton.cpp ./Qtl2/QtlToolBar.cpp ./Qtl2/QtlToolBox.cpp
+        ./Qtl2/QtlShortcut.cpp ./Qtl2/QtlProgressBar.cpp ./Qtl2/QtlMessageBox.cpp
+        ./Qtl2/QtlStackedWidget.cpp ./Qtl2/QtlPushButton.cpp ./Qtl2/QtlMenuBar.cpp
+        ./Qtl2/QtlLCDNumber.cpp ./Qtl2/QtlCheckBox.cpp ./Qtl2/QtlAbstractSlider.cpp
+        ./Qtl2/QtlAbstractButton.cpp ./Qtl2/QtlString.cpp ./Qtl2/QtlFontInfo.cpp
+        ./Qtl2/QtlPoint.cpp ./Qtl2/QtlLine.cpp ./Qtl2/Objects.cpp
+        ./Qtl2/QtlDial.cpp ./Qtl2/QtlScrollArea.cpp ./Qtl2/QtlDialog.cpp
+        ./Qtl2/QtlSize.cpp ./Qtl2/QtlPalette.cpp ./Qtl2/QtlKeySequence.cpp
+        ./Qtl2/QtlChar.cpp ./Qtl2/QtlTextEdit.cpp ./Qtl2/QtlTabBar.cpp
+        ./Qtl2/QtlTextOption.cpp ./Qtl2/QtlTableView.cpp ./Qtl2/QtlButtonGroup.cpp
+        ./Qtl2/QtlActionGroup.cpp ./Qtl2/QtlMenu.cpp ./Qtl2/QtlPainterPath.cpp
+        ./Qtl2/QtlLineEdit.cpp ./Qtl2/QtlStringList.cpp ./Qtl2/QtlGroupBox.cpp
+        ./Qtl2/QtlStatusBar.cpp ./Qtl2/QtlAction.cpp ./Qtl2/QtlFileDialog.cpp
+        ./Qtl2/QtlRegion.cpp ./Qtl2/QtlTabWidget.cpp ./Qtl2/QtlUrl.cpp
+        ./Qtl2/QtlWidget.cpp ./Qtl2/QtlFont.cpp ./Qtl2/QtlColor.cpp
+        ./Qtl2/QtlDateTime.cpp ./Qtl2/QtlDate.cpp ./Qtl2/QtlTime.cpp
+        ./Qtl2/Variant.cpp ./Qtl2/QtlAbstractItemView.cpp ./Qtl2/QtlTableWidgetItem.cpp
+        ./Qtl2/QtlCustomWidget.cpp ./LuaQt3/LuaPainter2.cpp ./LuaQt3/LuaPlot2.cpp
+        ./LuaQt3/LuaBox2.cpp ./LuaQt3/LuaButton2.cpp ./LuaQt3/LuaMainWindow2.cpp
+        ./LuaQt3/LuaCanvas2.cpp ./LuaQt3/LuaGui2.cpp ./LuaQt3/LuaFrame2.cpp
+        ./LuaQt3/LuaListView2.cpp ./LuaQt3/LuaMyWidget2.cpp ./LuaQt3/LuaWidget2.cpp
+        ./LuaQt3/LuaXml2.cpp ./LuaQt3/LuaDlg2.cpp ./Script2/QtValue.cpp
+        ./Qtl2/QtlTreeView.cpp ./Qtl2/QtlHeaderView.cpp ./Script2/PtrBinding.cpp
+        ./Qtl2/QtlTreeWidgetItem.cpp ./Qtl2/QtlTreeWidget.cpp ./Script/DisAss.cpp
+        ./Script2/QtObjectImp.cpp ./Script/StackView.cpp ./Script/LocalsView.cpp
+        ./Script/ExpressionParser.cpp ./Qtl2/QtlFrame.cpp ./Script/Terminal2.cpp
+        ./Script/Engine2.cpp ./Qtl2/QtlTableWidget.cpp ./Star/StarLexer.cpp
+        ./Star/StarParser.cpp ./Star/LuaStar.cpp
+    ]
+}

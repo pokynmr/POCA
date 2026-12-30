@@ -1,0 +1,66 @@
+Dies ist Lua 5.1.1.
+
+19.09.2006 11:51
+Folgende Änderungen vorgenommen:
+
+1. alle c in cpp umbenannt
+2. lua.h ergänzt durch folgende Funktionen:
+	lua_getdatatable
+	lua_setdatatable
+	lua_pushuserdata
+3. lapi.cpp genannten funktionen implementiert.
+   lua_getdatatable und lua_setdatatable wurden mittels der neuen
+   Lua-Funktionen lua_setfenv und lua_getfenv nachgebaut.
+   
+4. luaD_throw in ldo.cpp ruft exit auf. 
+
+Dummerweise scheint der Bytecode mit 5.0.3 nicht kompatibel zu sein. Im Web habe
+ich zudem gelesen, dass Lua-Bytecode nicht Plattformunabhängig ist. Es gibt dort
+aber von Figuera eine lundump-Version, die Endianness berücksichtigt:
+http://lua-users.org/lists/lua-l/2006-05/msg00073.html
+
+5. Ersetze lundump.cpp durch vorgenannte Version.
+
+08.02.2007 16:28
+- loadlib angepasst, markiert mit _ROCHUS, so dass keine DLLs mehr geladen und
+  Suchpfad aus LUA_REGISTRYINDEX plugindir geholt wird.
+  
+NOTE:
+- module._PACKAGE enthält den letzten Punkt, falls nicht leer. Damit kann man
+  local i = require(_PACKAGE.."init") schreiben, ohne sich um Punkt zu kümmern.
+  Das muss also so sein.
+  
+13.04.2007 00:01
+- Änderungen von Lua 5.1.2 manuell übernommen, 9 Stück gem. http://www.lua.org/bugs.html#5.1.1
+
+14.11.2009 10:42
+- Manueller Upgrade auf Lua 5.1.3. Habe http://www.lua.org/bugs.html Diff manuell ausgeführt.
+- Manueller Upgrade auf Lua 5.1.4 ausgeführt.
+
+01.12.2009 13:09
+- Es steht fest, dass lua_pushuserdata den GC nicht daran hindert, den Peer zu löschen während er noch
+  gebraucht wird. Stattdessen wird in ObjectPeer nun eine WeakTable verwendet, um Referenzen auf die Peers
+  für pushMe zu speichern.
+  
+29.12.2011 14:54
+- Ändere loadlib.cpp wieder weitgehend in den Original-Code, so dass loadlib wieder zur Verfügung steht;
+  package.path und package.cpath existieren und werden standardmässig initialisiert; wenn plugindir keinen
+  Inhalt hat, werden path und cpath abgefragt; man kann diesen Mechanismus mit plugindir also übersteuern;
+  plugindir kann nur von der Anwendung geändert werden; es gelten die Standard-Lua-Patterns
+  
+09.04.2012 00:52
+- plugindir ersetzt durch die beiden Strings "path" und "cpath", die sich in LUA_REGISTRYINDEX befinden (wie
+  vormals "plugindir"), nicht wie in LUA_ENVIRONINDEX, wie die Originalvariablen von Lua.
+  Wenn ich nur einen Pfad habe mit *.lua und *.dll gibt der Loader einen Error zurück, da der Lua-Loader 
+  versucht, eine DLL zu laden, was nicht unterstützt wird.
+  Habe es erfolgreich getestet mit CARA und base64.dll
+
+18.07.2015 
+- Manueller Upgrade auf Lua 5.1.5 gem. http://www.lua.org/bugs.html#5.1.5
+- Stelle anhand diff fest, dass vielmehr geändert hat als in den genannten URLs ausgewiesen wurde.
+  Verwende daher neu den Originalcode von 5.1.5. Die Funktionen aus lua.h und lapi.cpp habe ich nach Lua.h/cpp verschoben.
+  Sämtliche Includes von Lua sind nun in Lua.h/cpp, so dass man dort extern C machen kann. Dafür lasse ich Originalfiles als *.c
+  Meine Anpassung in lauxlib.c ist unnötig; verwende Original.
+  lundump.cpp werde ich ganz aus meiner Version übernehmen; habe die Änderungen aus 5.1.5 nachgeführt.
+  Meine Anpassungen in loadlib.c ist nur in findfile(); übernehme diese manuell 
+

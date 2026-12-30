@@ -1,0 +1,10 @@
+<!-- Modified for POCA by the POKY team on 2026-12-30. -->
+<RCC>
+    <qresource prefix="/cara" >
+        <file>images/poca.svg</file>
+        <file>images/splash.svg</file>
+        <file>images/close.png</file>
+        <file>images/pen.png</file>
+        <file alias="PocaToPoky.lua">../scripts/PocaToPoky.lua</file>
+    </qresource>
+</RCC>

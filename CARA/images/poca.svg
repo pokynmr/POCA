@@ -1,0 +1,20 @@
+<!-- POCA Copyright (c) 2026, The Regents of The University of Colorado -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="blue" x2="0.7" y2="1">
+      <stop stop-color="#2866ff"/>
+      <stop offset="1" stop-color="#1926bd"/>
+    </linearGradient>
+    <radialGradient id="peak">
+      <stop stop-color="#fff953"/>
+      <stop offset=".29" stop-color="#ffd527"/>
+      <stop offset=".63" stop-color="#40ea98"/>
+      <stop offset="1" stop-color="#05aecf"/>
+    </radialGradient>
+  </defs>
+  <circle cx="63" cy="63" r="62" fill="url(#blue)"/>
+  <path d="M43 96V31H69A26 26 0 0 1 69 83H43" fill="none" stroke="white" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="69" cy="57" r="16" fill="url(#peak)"/>
+  <path d="M80 68L119 107" stroke="#081c47" stroke-width="10" stroke-linecap="round"/>
+  <path d="M109 97L119 107" stroke="#ffbc36" stroke-width="10" stroke-linecap="round"/>
+</svg>

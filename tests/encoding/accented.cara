@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='ISO-8859-1'?>
+<repository version='37' sub='0' creator='POCA 2.0.0a2' modified='Fri Dec 25 18:05:37 2026' author='Jörg' 
+template-by='' orig-template-by='' template-name=''>
+<odef class='Repository'>
+<fld name='Author' type='String' desc=''/>
+<fld name='Creation Date' type='Date' desc=''/>
+<fld name='Description' type='Memo' desc=''/>
+</odef>
+<odef class='Script'>
+<fld name='Author' type='String' desc=''/>
+<fld name='Creation Date' type='Date' desc=''/>
+<fld name='Description' type='Memo' desc=''/>
+</odef>
+<library nterm='' cterm='' gensys=''>
+<spectrum-type name='HSQCé'>
+<dim name='Nü' atom='N15' width='0.500000'/>
+<dim name='H' atom='H1' width='0.050000'/>
+</spectrum-type>
+</library>
+<project name='Démo' next='1' swf='1.000000' x='0.000000' y='0.000000' z='0.000000'>
+<sequence >
+</sequence>
+<spinbase>
+</spinbase>
+</project>
+<script name='sé'>
+<code lang='Lua'>-- café &lt; &amp; &gt;</code>
+</script>
+<color code='1' name='#00ffff'/>
+<color code='2' name='#ff00ff'/>
+<color code='3' name='#ffff00'/>
+<color code='4' name='#008080'/>
+<color code='5' name='#800080'/>
+<color code='6' name='#808000'/>
+<database>
+</database>
+<fld name='Creation Date' type='Date'>2026-12-25</fld>
+<fld name='Description' type='Memo'>Ångström &#x3b1;-hélix</fld>
+<fld name='TemplateName' type='String'></fld>
+<fld name='TemplateAuthors' type='String'></fld>
+<fld name='OrigTemplateAuthor' type='String'></fld>
+<fld name='Author' type='String'>Jörg</fld>
+</repository>

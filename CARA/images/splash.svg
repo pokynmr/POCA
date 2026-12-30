@@ -1,0 +1,23 @@
+<!-- POCA Copyright (c) 2026, The Regents of The University of Colorado -->
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="200" viewBox="0 0 560 200">
+  <defs>
+    <linearGradient id="field" x2="1" y2=".3">
+      <stop stop-color="#081839"/>
+      <stop offset=".6" stop-color="#102860"/>
+      <stop offset="1" stop-color="#163cca"/>
+    </linearGradient>
+  </defs>
+  <rect width="560" height="200" fill="url(#field)"/>
+  <g fill="none" stroke="#47cfff" stroke-width="1.5" transform="translate(512 30) rotate(-28)">
+    <ellipse rx="12" ry="7"/>
+    <ellipse rx="22" ry="13"/>
+    <ellipse rx="34" ry="21"/>
+    <ellipse rx="48" ry="31"/>
+    <ellipse rx="65" ry="43" stroke-opacity=".8"/>
+    <ellipse rx="85" ry="58" stroke-opacity=".6"/>
+    <ellipse rx="109" ry="76" stroke-opacity=".4"/>
+    <ellipse rx="136" ry="97" stroke-opacity=".14"/>
+    <ellipse rx="167" ry="122" stroke-opacity=".06"/>
+  </g>
+  <circle cx="512" cy="30" r="4" fill="#ffe044"/>
+</svg>
